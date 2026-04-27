@@ -1,0 +1,11 @@
+TreatmentPlanPDFs/*
+TreatmentPlanAnonymizedOutputs/*
+DoseConstraints/
+
+!TreatmentPlanPDFs/.gitkeep
+!TreatmentPlanAnonymizedOutputs/.gitkeep
+
+.venv/
+.cursor/
+__pycache__/
+*.pyc

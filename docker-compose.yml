@@ -1,0 +1,17 @@
+services:
+  treatment-plan-anonymizer:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: treatment-plan-anonymizer
+    volumes:
+      - "./TreatmentPlanPDFs:/data/TreatmentPlanPDFs"
+      - "./TreatmentPlanAnonymizedOutputs:/data/TreatmentPlanAnonymizedOutputs"
+    environment:
+      INPUT_DIR: "/data/TreatmentPlanPDFs"
+      TXT_OUT_DIR: "/data/TreatmentPlanAnonymizedOutputs"
+      STATE_DIR: "/data/TreatmentPlanAnonymizedOutputs/.state"
+      POLL_SECONDS: "${POLL_SECONDS:-300}"
+      RUN_ONCE: "${RUN_ONCE:-false}"
+      CONSTRAINT_CONFIDENCE_THRESHOLD: "${CONSTRAINT_CONFIDENCE_THRESHOLD:-0.90}"
+    restart: unless-stopped
